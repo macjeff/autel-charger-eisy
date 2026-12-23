@@ -1,5 +1,7 @@
 # Autel Charger
 
+**Did your car really finish charging last night? Watch and control your Autel EV charger from your eisy while the Autel app keeps working.**
+
 A relay between an Autel EV charger and Autel Cloud using OCPP 1.6J. The charger connects to this plugin on your own network, and the plugin connects to Autel Cloud. Messages between the charger and the cloud are passed through unchanged, so the Autel app keeps working.
 
 Start Charging, Stop Charging and Restart Charger are the only messages the plugin adds. They are sent only when you or a program use those commands, and the charger's answers to them are not passed to Autel Cloud. The plugin does not set charging limits.
