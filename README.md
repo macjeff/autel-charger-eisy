@@ -1,5 +1,7 @@
 # Autel Charger
 
+NEW in 0.4: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+
 **Did your car really finish charging last night? Watch and control your Autel EV charger from your eisy while the Autel app keeps working.**
 
 A relay between an Autel EV charger and Autel Cloud using OCPP 1.6J. The charger connects to this plugin on your own network, and the plugin connects to Autel Cloud. Messages between the charger and the cloud are passed through unchanged, so the Autel app keeps working.
@@ -44,9 +46,36 @@ Tested on one Autel home charger.
 
 ## Changelog
 
+### 0.4.0 - 2026-12-27
+
+- New: direct UD Mobile alerts and Alexa alerts, off until you turn them on
+- New: Send Test Alert command on the controller node
+
 ### 0.3.4 - 2026-12
 - First release.
 - Relay between the charger and Autel Cloud: the Autel app keeps working.
 - Charger state, car plugged in, current, voltage, power, session energy and energy since reset.
 - Start Charging, Stop Charging and Restart Charger commands.
 - Last Charge Result for "charge is done" alerts.
+
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts, with no program to write: car finished charging, charge possibly ended early, charger error, charger disconnected, Autel Cloud refusing the charger, and a start, stop or restart command that was rejected or got no reply. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: charge, error, link, cloud, command.
+5. Reload the eisy page, open the Autel Charger Controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo says the same alerts. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
